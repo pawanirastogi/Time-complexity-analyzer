@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Why My Code TLEs?</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h2>Why My Code TLEs?</h2>
+
+<form method="POST">
+    <label>Input Size (n):</label><br>
+    <input type="number" name="n" required><br><br>
+
+    <label>Paste Your Code:</label><br>
+    <textarea name="code" rows="10" required></textarea><br><br>
+
+    <button type="submit">Analyze</button>
+</form>
+
+{% if complexity %}
+<h3>Estimated Complexity: {{ complexity }}</h3>
+<p>{{ reason }}</p>
+{% endif %}
+
+</body>
+</html>
